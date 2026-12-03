@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>cds-snc/renovate-config"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep TruffleHog version up to date in pr-test workflow env vars",
+      "managerFilePatterns": [
+        "^.github/workflows/pr-test\\.yaml$"
+      ],
+      "matchStrings": [
+        "TRUFFLEHOG_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "trufflesecurity/trufflehog",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep default opa_checks policy ref pinned to the latest commit on main",
+      "managerFilePatterns": [
+        "^action\\.yaml$"
+      ],
+      "matchStrings": [
+        "git::https://github\\.com/cds-snc/opa_checks\\.git//aws_terraform\\?ref=(?<currentValue>[a-f0-9]{40})"
+      ],
+      "depNameTemplate": "cds-snc/opa_checks",
+      "datasourceTemplate": "github-refs",
+      "versioningTemplate": "git"
+    }
+  ],
+  "postUpgradeTasks": {
+    "commands": [
+      "pnpm sync:trufflehog-sha",
+      "pnpm install",
+      "pnpm build"
+    ]
+  }
+}

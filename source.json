@@ -1,6 +1,16 @@
 {
   "owner": "cds-snc",
   "repo": "terraform-plan",
-  "version": "",
-  "url": "https://github.com/cds-snc/terraform-plan"
+  "version": "v5.0.6",
+  "commit_sha": "53eeff03689c2f21ffed8069d3a83efa1eb2552d",
+  "url": "https://github.com/cds-snc/terraform-plan",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/cds-snc/terraform-plan/v5.0.6/sha256-86b0eb38465cc9cc40f44f417fb6b59f97e0c39941a768bf7f4aeebf1ce5d6ae.tar.gz",
+    "sha256": "86b0eb38465cc9cc40f44f417fb6b59f97e0c39941a768bf7f4aeebf1ce5d6ae",
+    "size_bytes": 1151258
+  }
 }
